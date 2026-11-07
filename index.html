@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18212b">
+
+<title>La Liste de Noël de Maël</title>
+
+<style>
+:root {
+  --ink: #22242a;
+  --muted: #747985;
+  --paper: #fbfaf7;
+  --gold: #b99a62;
+  --gold-light: #d9c9a7;
+  --line: #e9e5dc;
+  --night: #18212b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* CABECERA */
+
+.hero {
+  min-height: 390px;
+  padding: 75px 20px 55px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 20%, #4a5966 0, transparent 32%),
+    radial-gradient(circle at 85% 70%, #6a5947 0, transparent 30%),
+    linear-gradient(135deg, #141b24, #27313b 60%, #1b252d);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "✦";
+  position: absolute;
+  color: #d7c49a;
+  opacity: .65;
+  font-size: 25px;
+  animation: sparkle 3s infinite alternate;
+}
+
+.hero::before {
+  left: 12%;
+  top: 22%;
+}
+
+.hero::after {
+  right: 14%;
+  top: 30%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+@keyframes sparkle {
+  from { opacity: .25; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.eyebrow {
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold-light);
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(42px, 8vw, 72px);
+  line-height: 1.05;
+  margin: 24px 0 18px;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: auto;
+  color: #e2e5e7;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.spark {
+  margin-top: 28px;
+  color: var(--gold-light);
+  letter-spacing: .5em;
+}
+
+/* CONTENIDO */
+
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 18px 65px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.intro h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* TARJETAS */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 23px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(30,35,40,.055);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.card:active {
+  transform: scale(.985);
+}
+
+.visual {
+  height: 245px;
+  width: 100%;
+  background: linear-gradient(145deg, #f0eee8, #e4e1d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  display: block;
+}
+
+.visual small {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #72716b;
+  background: rgba(255,255,255,.85);
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #9a8154;
+  font-weight: 700;
+}
+
+h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin: 9px 0;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  flex: 1;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.price strong {
+  font-size: 25px;
+  color: #263b32;
+}
+
+.price del {
+  font-size: 13px;
+  color: #999;
+}
+
+.price .free {
+  color: #9a8154;
+  font-size: 20px;
+}
+
+/* BOTONES */
+
+a.button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, #263b49, #18212b);
+  border-radius: 10px;
+  padding: 15px 13px;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 5px;
+  transition: .2s;
+}
+
+a.button:active {
+  transform: scale(.97);
+  background: #9a8154;
+}
+
+.note {
+  font-size: 11px;
+  color: #92959b;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* DINERO */
+
+.money {
+  margin-top: 28px;
+  padding: 25px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #f2eee5, #e8e0d0);
+  border: 1px solid #e3dccd;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  text-align: center;
+}
+
+.money-image {
+  width: 100%;
+  max-width: 170px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+}
+
+.money h3 {
+  margin: 0 0 10px;
+}
+
+.money p {
+  margin: 0;
+  color: #656a70;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* PIE DE PÁGINA */
+
+.footer {
+  text-align: center;
+  color: #8a8d91;
+  font-size: 12px;
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: #9a8154;
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+/* TABLET */
+
+@media (min-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .visual {
+    height: 230px;
+  }
+
+  .money {
+    flex-direction: row;
+    text-align: left;
+    padding: 30px;
+  }
+
+  .money-image {
+    min-width: 150px;
+  }
+}
+
+/* ORDENADOR */
+
+@media (min-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30,35,40,.10);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+  <div class="eyebrow">✧ Noël 2026 ✧</div>
+
+  <h1>La Liste de Noël<br>de Maël</h1>
+
+  <p>
+    Bienvenue dans mon univers de Noël ✨<br>
+    Voici quelques idées de cadeaux qui me feraient
+    vraiment plaisir. Merci à toute ma famille !
+  </p>
+
+  <div class="spark">✧ ✦ ✧</div>
+
+</header>
+
+
+<main class="wrap">
+
+  <section class="intro">
+
+    <h2>Mes idées cadeaux</h2>
+
+    <p>
+      Une sélection de cadeaux qui me feraient très plaisir.
+      Les prix affichés sont des budgets indicatifs pour donner
+      une idée : les offres peuvent changer selon les magasins.
+    </p>
+
+  </section>
+
+
+  <section class="grid">
+
+
+    <!-- LED -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://eplaneta.rs/media/catalog/product/cache/b3a0f5a22a0716a4157a475ec9eda9df/l/e/led-traka-l14-vodootporna-10m-rgb-5050-smart-wifi-153332-241729_10574.png"
+          alt="Ruban LED RGB connecté de 10 mètres"
+          loading="lazy">
+        <small>Ambiance lumineuse</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">01 · Décoration connectée</div>
+
+        <h3>Ruban LED RGB connecté</h3>
+
+        <div class="desc">
+          Environ 10 mètres, avec plusieurs couleurs et
+          un contrôle depuis le téléphone grâce à une application.
+        </div>
+
+        <div class="price">
+          <strong>12,99 €</strong>
+        </div>
+
+        <a class="button"
+           href="https://www.amazon.es/s?k=tira+led+10m+app+rgb"
+           target="_blank" rel="noopener">
+          Voir les modèles LED
+        </a>
+
+        <div class="note">
+          Budget indicatif pour un ruban LED de 10 mètres.
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- META QUEST -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://media.rueducommerce.fr/mktp/product/productImage/9/198/31a0f31a260e4617bc053cb3a8c4d480.webp"
+          alt="Casque Meta Quest 3S avec ses manettes"
+          loading="lazy">
+        <small>Immersion VR</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">02 · Réalité virtuelle</div>
+
+        <h3>Meta Quest 3S · 128 Go</h3>
+
+        <div class="desc">
+          Un casque de réalité virtuelle autonome pour jouer
+          et découvrir des univers immersifs, sans PC obligatoire.
+        </div>
+
+        <div class="price">
+          <strong>309,99 €</strong>
+          <del>329,99 €</del>
+        </div>
+
+        <a class="button"
+           href="https://www.meta.com/fr/quest/quest-3s/"
+           target="_blank" rel="noopener">
+          Voir le Meta Quest 3S
+        </a>
+
+        <div class="note">
+          Budget indicatif.
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- NIKE / JORDAN -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://contents.mediadecathlon.com/m20913072/k%24b880669759d4f96525324279a776a794/picture.jpg?f=3000x0&format=auto"
+          alt="Ensemble de sport Nike Jordan noir pour enfant"
+          loading="lazy">
+        <small>Style et sport</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">03 · Vêtements</div>
+
+        <h3>Ensemble Nike / Jordan</h3>
+
+        <div class="desc">
+          Un ensemble sportif (haut + pantalon), idéalement
+          en taille junior 12–13 ans, soit environ 152–158 cm
+          selon la marque.
+        </div>
+
+        <div class="price">
+          <strong>20,00 €</strong>
+          <del>40,00 €</del>
+        </div>
+
+        <a class="button"
+           href="https://www.nike.com/fr/w?q=ensemble%20jordan%20enfant"
+           target="_blank" rel="noopener">
+          Voir les ensembles Nike / Jordan
+        </a>
+
+        <div class="note">
+          Vérifier la taille exacte avant l'achat.
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- DJI -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://dronepoint.ca/cdn/shop/files/Screenshot_2024-09-04_at_8.43.01_PM_1200x1200_crop_center.png?v=1725497028"
+          alt="Télécommande DJI RC-N3"
+          loading="lazy">
+        <small>Pour le DJI Neo</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">04 · Drone</div>
+
+        <h3>Télécommande DJI RC-N3</h3>
+
+        <div class="desc">
+          Une radiocommande pour piloter le DJI Neo avec
+          l'application DJI Fly sur un smartphone compatible.
+        </div>
+
+        <div class="price">
+          <strong>99,00 €</strong>
+          <del>119,00 €</del>
+        </div>
+
+        <a class="button"
+           href="https://boutique.dji-paris.com/radiocommande-dji-rc-n3-25907.html"
+           target="_blank" rel="noopener">
+          Voir la télécommande DJI
+        </a>
+
+        <div class="note">
+          Vérifier la disponibilité et la compatibilité
+          avant l'achat.
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- ECHO SHOW -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://mobileimages.lowes.com/productimages/dab5867c-8d9d-4b44-9821-385349093d49/63985837.jpg"
+          alt="Amazon Echo Show 5 blanc"
+          loading="lazy">
+        <small>Maison connectée</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">05 · Assistant intelligent</div>
+
+        <h3>Amazon Echo Show 5</h3>
+
+        <div class="desc">
+          Écran connecté compact avec Alexa, pour la météo,
+          les alarmes, les appels vidéo, la musique et la
+          maison connectée.
+        </div>
+
+        <div class="price">
+          <strong>71,90 €</strong>
+          <del>91,90 €</del>
+        </div>
+
+        <a class="button"
+           href="https://www.amazon.fr/echo-show-5-3e-generation/dp/B09B2R276Z"
+           target="_blank" rel="noopener">
+          Voir l'Echo Show 5
+        </a>
+
+        <div class="note">
+          Budget indicatif. Vérifier la génération et le modèle.
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- LIVRE -->
+
+    <article class="card">
+
+      <div class="visual">
+        <img
+          src="https://media.s-bol.com/m5OK2lXpRGx9/j2wY3nl/550x825.jpg"
+          alt="Livre de programmation pour adolescents"
+          loading="lazy">
+        <small>Apprendre et créer</small>
+      </div>
+
+      <div class="body">
+
+        <div class="tag">06 · Lecture et informatique</div>
+
+        <h3>Livre de programmation</h3>
+
+        <div class="desc">
+          Un livre pour apprendre à programmer, découvrir
+          le code et créer des projets, adapté aux adolescents.
+        </div>
+
+        <div class="price">
+          <strong>24,90 €</strong>
+        </div>
+
+        <a class="button"
+           href="https://www.amazon.fr/s?k=livre+programmation+adolescent"
+           target="_blank" rel="noopener">
+          Voir les livres
+        </a>
+
+        <div class="note">
+          Le livre présenté en photo est un exemple de livre
+          de programmation pour adolescents.
+        </div>
+
+      </div>
+    </article>
+
+
+  </section>
+
+
+  <!-- PARTICIPATION LIBRE -->
+
+  <section class="money">
+
+    <div class="money-image">
+      💶
+    </div>
+
+    <div>
+
+      <div class="tag">07 · Cadeau libre</div>
+
+      <h3>Une participation libre</h3>
+
+      <p>
+        Pour le cadeau qui vous inspire, une petite participation
+        financière est aussi la bienvenue. Chacun fait comme
+        il le souhaite : aucune somme n'est imposée.
+        Chaque participation compte énormément. Merci beaucoup ! ❤️
+      </p>
+
+      <div class="price">
+        <strong class="free">Montant libre</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer class="footer">
+
+  <strong>Joyeux Noël !</strong>
+
+  <br>
+
+  Merci à toute ma famille pour votre amour et votre générosité ✨
+
+  <br>
+
+  Maël Carrascosa Berthier
+
+</footer>
+
+</body>
+</html>
