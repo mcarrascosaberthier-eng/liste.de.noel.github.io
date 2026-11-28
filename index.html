@@ -1,700 +1,553 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#18212b">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b13">
+  <title>Ma liste de Noël</title>
 
-<title>La Liste de Noël de Maël</title>
+  <style>
+    :root {
+      --background: #090b13;
+      --card: #141824;
+      --gold: #d9b66d;
+      --gold-light: #f5dfaa;
+      --text: #f5f3ed;
+      --muted: #b7bac5;
+      --border: rgba(217, 182, 109, 0.22);
+    }
 
-<style>
-:root {
-  --ink: #22242a;
-  --muted: #747985;
-  --paper: #fbfaf7;
-  --gold: #b99a62;
-  --gold-light: #d9c9a7;
-  --line: #e9e5dc;
-  --night: #18212b;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, #202536 0%, transparent 55%),
+        var(--background);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+    button, a {
+      font: inherit;
+    }
 
-/* CABECERA */
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #d9b66d,
+        #fff0bd,
+        #d9b66d,
+        transparent
+      );
+      box-shadow: 0 0 18px rgba(217, 182, 109, 0.45);
+    }
 
-.hero {
-  min-height: 390px;
-  padding: 75px 20px 55px;
-  text-align: center;
-  color: white;
-  background:
-    radial-gradient(circle at 15% 20%, #4a5966 0, transparent 32%),
-    radial-gradient(circle at 85% 70%, #6a5947 0, transparent 30%),
-    linear-gradient(135deg, #141b24, #27313b 60%, #1b252d);
-  position: relative;
-  overflow: hidden;
-}
+    header {
+      text-align: center;
+      padding: 75px 20px 45px;
+      position: relative;
+    }
 
-.hero::before,
-.hero::after {
-  content: "✦";
-  position: absolute;
-  color: #d7c49a;
-  opacity: .65;
-  font-size: 25px;
-  animation: sparkle 3s infinite alternate;
-}
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-.hero::before {
-  left: 12%;
-  top: 22%;
-}
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 7vw, 68px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 18px 0;
+      color: var(--gold-light);
+    }
 
-.hero::after {
-  right: 14%;
-  top: 30%;
-  font-size: 18px;
-  animation-delay: 1s;
-}
+    .intro {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
 
-@keyframes sparkle {
-  from { opacity: .25; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1.2); }
-}
+    .ornament {
+      color: var(--gold);
+      font-size: 24px;
+      margin-top: 25px;
+      letter-spacing: 12px;
+    }
 
-.eyebrow {
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  font-size: 11px;
-  color: var(--gold-light);
-}
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 70px;
+    }
 
-h1 {
-  font-family: Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(42px, 8vw, 72px);
-  line-height: 1.05;
-  margin: 24px 0 18px;
-}
+    .section-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
 
-.hero p {
-  max-width: 620px;
-  margin: auto;
-  color: #e2e5e7;
-  font-size: 16px;
-  line-height: 1.7;
-}
+    .section-heading h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 32px;
+      color: var(--gold-light);
+      margin: 0 0 8px;
+    }
 
-.spark {
-  margin-top: 28px;
-  color: var(--gold-light);
-  letter-spacing: .5em;
-}
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
 
-/* CONTENIDO */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
 
-.wrap {
-  max-width: 1100px;
-  margin: auto;
-  padding: 45px 18px 65px;
-}
+    .gift-card {
+      background: linear-gradient(145deg, #191e2b, #11151e);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
 
-.intro {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 35px;
-}
+    .gift-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(217, 182, 109, 0.65);
+    }
 
-.intro h2 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: 500;
-  margin: 0 0 12px;
-}
+    .image-wrap {
+      height: 250px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-.intro p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-}
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
 
-/* TARJETAS */
+    .gift-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 23px;
-}
+    .gift-number {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
 
-.card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px rgba(30,35,40,.055);
-  display: flex;
-  flex-direction: column;
-  transition: transform .25s, box-shadow .25s;
-}
+    .gift-content h3 {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
 
-.card:active {
-  transform: scale(.985);
-}
+    .gift-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 20px;
+    }
 
-.visual {
-  height: 245px;
-  width: 100%;
-  background: linear-gradient(145deg, #f0eee8, #e4e1d8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
+    .gift-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
 
-.visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 12px;
-  display: block;
-}
+    .gift-link:hover,
+    .gift-link:focus-visible {
+      background: var(--gold);
+      color: #10131b;
+    }
 
-.visual small {
-  position: absolute;
-  bottom: 12px;
-  left: 14px;
-  font-size: 10px;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: #72716b;
-  background: rgba(255,255,255,.85);
-  padding: 5px 8px;
-  border-radius: 5px;
-}
+    .gift-link.disabled {
+      color: var(--muted);
+      border-color: #414654;
+      cursor: default;
+    }
 
-.body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
+    .money-card {
+      grid-column: span 3;
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+    }
 
-.tag {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  color: #9a8154;
-  font-weight: 700;
-}
+    .money-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      color: var(--gold);
+      background: linear-gradient(145deg, #202536, #11151e);
+      font-size: 72px;
+    }
 
-h3 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 500;
-  margin: 9px 0;
-}
+    .money-card .gift-content {
+      padding: 28px;
+    }
 
-.desc {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-  flex: 1;
-}
+    .money-card .gift-content p {
+      margin-bottom: 0;
+    }
 
-.price {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 17px 0;
-}
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 30px 20px 45px;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.price strong {
-  font-size: 25px;
-  color: #263b32;
-}
+    footer span {
+      color: var(--gold);
+    }
 
-.price del {
-  font-size: 13px;
-  color: #999;
-}
+    @media (max-width: 900px) {
+      .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
-.price .free {
-  color: #9a8154;
-  font-size: 20px;
-}
+      .money-card {
+        grid-column: span 2;
+      }
+    }
 
-/* BOTONES */
+    @media (max-width: 600px) {
+      header {
+        padding: 55px 20px 35px;
+      }
 
-a.button {
-  display: block;
-  width: 100%;
-  text-align: center;
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(135deg, #263b49, #18212b);
-  border-radius: 10px;
-  padding: 15px 13px;
-  font-size: 14px;
-  font-weight: 650;
-  margin-top: 5px;
-  transition: .2s;
-}
+      .eyebrow {
+        letter-spacing: 2.5px;
+      }
 
-a.button:active {
-  transform: scale(.97);
-  background: #9a8154;
-}
+      .intro {
+        font-size: 15px;
+      }
 
-.note {
-  font-size: 11px;
-  color: #92959b;
-  line-height: 1.6;
-  margin-top: 12px;
-}
+      main {
+        padding: 15px 16px 45px;
+      }
 
-/* DINERO */
+      .section-heading h2 {
+        font-size: 27px;
+      }
 
-.money {
-  margin-top: 28px;
-  padding: 25px;
-  border-radius: 19px;
-  background: linear-gradient(135deg, #f2eee5, #e8e0d0);
-  border: 1px solid #e3dccd;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  align-items: center;
-  text-align: center;
-}
+      .gift-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
 
-.money-image {
-  width: 100%;
-  max-width: 170px;
-  height: 110px;
-  display: grid;
-  place-items: center;
-  font-size: 65px;
-}
+      .gift-card {
+        border-radius: 15px;
+      }
 
-.money h3 {
-  margin: 0 0 10px;
-}
+      .image-wrap {
+        height: 270px;
+      }
 
-.money p {
-  margin: 0;
-  color: #656a70;
-  line-height: 1.7;
-  font-size: 14px;
-}
+      .gift-content {
+        padding: 22px;
+      }
 
-/* PIE DE PÁGINA */
+      .gift-content h3 {
+        font-size: 20px;
+      }
 
-.footer {
-  text-align: center;
-  color: #8a8d91;
-  font-size: 12px;
-  padding: 30px 20px;
-  border-top: 1px solid var(--line);
-  line-height: 1.8;
-}
+      .money-card {
+        grid-column: span 1;
+        display: flex;
+      }
 
-.footer strong {
-  color: #9a8154;
-  font-family: Georgia, serif;
-  font-size: 17px;
-}
+      .money-icon {
+        min-height: 150px;
+        width: 100%;
+        font-size: 65px;
+      }
 
-/* TABLET */
+      .money-card .gift-content {
+        padding: 22px;
+      }
 
-@media (min-width: 650px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
+      .gift-link {
+        width: 100%;
+      }
+    }
 
-  .visual {
-    height: 230px;
-  }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-  .money {
-    flex-direction: row;
-    text-align: left;
-    padding: 30px;
-  }
-
-  .money-image {
-    min-width: 150px;
-  }
-}
-
-/* ORDENADOR */
-
-@media (min-width: 950px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(30,35,40,.10);
-  }
-}
-</style>
+      .gift-card,
+      .gift-link {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="lights"></div>
 
-<header class="hero">
+  <header>
+    <div class="eyebrow">Une saison pleine de magie</div>
+    <h1>Ma liste de Noël</h1>
 
-  <div class="eyebrow">✧ Noël 2026 ✧</div>
-
-  <h1>La Liste de Noël<br>de Maël</h1>
-
-  <p>
-    Bienvenue dans mon univers de Noël ✨<br>
-    Voici quelques idées de cadeaux qui me feraient
-    vraiment plaisir. Merci à toute ma famille !
-  </p>
-
-  <div class="spark">✧ ✦ ✧</div>
-
-</header>
-
-
-<main class="wrap">
-
-  <section class="intro">
-
-    <h2>Mes idées cadeaux</h2>
-
-    <p>
-      Une sélection de cadeaux qui me feraient très plaisir.
-      Les prix affichés sont des budgets indicatifs pour donner
-      une idée : les offres peuvent changer selon les magasins.
+    <p class="intro">
+      Voici quelques idées de cadeaux qui me feraient très plaisir.
+      Merci beaucoup pour votre attention et votre générosité.
+      Le plus important reste de passer de belles fêtes ensemble.
     </p>
 
-  </section>
+    <div class="ornament" aria-hidden="true">✦ ✧ ✦</div>
+  </header>
 
-
-  <section class="grid">
-
-
-    <!-- LED -->
-
-    <article class="card">
-
-      <div class="visual">
-        <img
-          src="https://eplaneta.rs/media/catalog/product/cache/b3a0f5a22a0716a4157a475ec9eda9df/l/e/led-traka-l14-vodootporna-10m-rgb-5050-smart-wifi-153332-241729_10574.png"
-          alt="Ruban LED RGB connecté de 10 mètres"
-          loading="lazy">
-        <small>Ambiance lumineuse</small>
+  <main>
+    <section aria-labelledby="gift-heading">
+      <div class="section-heading">
+        <h2 id="gift-heading">Mes envies de Noël</h2>
+        <p>Quelques idées pour cette année</p>
       </div>
 
-      <div class="body">
+      <div class="gift-grid">
 
-        <div class="tag">01 · Décoration connectée</div>
+        <!-- 1. Bande LED -->
+        <article class="gift-card">
+          <div class="image-wrap">
+            <img
+              src="https://m.media-amazon.com/images/I/81NqzOhkrCL._AC_UL320_.jpg"
+              alt="Bande LED RGB multicolore avec télécommande"
+              loading="eager"
+            >
+          </div>
 
-        <h3>Ruban LED RGB connecté</h3>
+          <div class="gift-content">
+            <div class="gift-number">01 · Ambiance</div>
+            <h3>Bande LED RGB contrôlables par téléphone — 10 mètres</h3>
+            <p>
+              Une bande LED multicolore pour personnaliser ma chambre
+              et créer différentes ambiances depuis mon téléphone.
+            </p>
+            <a class="gift-link disabled" aria-disabled="true">
+              Lien d'achat non disponible
+            </a>
+          </div>
+        </article>
 
-        <div class="desc">
-          Environ 10 mètres, avec plusieurs couleurs et
-          un contrôle depuis le téléphone grâce à une application.
-        </div>
+        <!-- 2. Meta Quest -->
+        <article class="gift-card">
+          <div class="image-wrap">
+            <img
+              src="https://m.media-amazon.com/images/I/61WXF7wg36L._AC_UL320_.jpg"
+              alt="Casque de réalité virtuelle Meta Quest 3S"
+              loading="eager"
+            >
+          </div>
 
-        <div class="price">
-          <strong>12,99 €</strong>
-        </div>
+          <div class="gift-content">
+            <div class="gift-number">02 · Réalité virtuelle</div>
+            <h3>Meta Quest 3S — 128 Go</h3>
+            <p>
+              Un casque de réalité virtuelle pour découvrir de nouvelles
+              expériences et explorer des univers immersifs.
+            </p>
+            <a class="gift-link" href="https://www.amazon.fr/-/en/Meta-Quest-3S-128GB-Refurbished/dp/B09MP71S29" target="_blank" rel="noopener noreferrer">
+              Voir le produit sur Amazon
+            </a>
+          </div>
+        </article>
 
-        <a class="button"
-           href="https://www.amazon.es/s?k=tira+led+10m+app+rgb"
-           target="_blank" rel="noopener">
-          Voir les modèles LED
-        </a>
+        <!-- 3. Chaussures -->
+        <article class="gift-card">
+          <div class="image-wrap">
+            <img
+              src="https://m.media-amazon.com/images/I/71VTbunh++L._AC_SY575_(1).jpg"
+              alt="Chaussures de sport noires"
+              loading="eager"
+            >
+          </div>
 
-        <div class="note">
-          Budget indicatif pour un ruban LED de 10 mètres.
-        </div>
+          <div class="gift-content">
+            <div class="gift-number">03 · Style</div>
+            <h3>Chaussures noires cool</h3>
+            <p>
+              Une paire de chaussures noires au style sportif,
+              confortable et facile à porter.
+            </p>
+            <a class="gift-link" href="https://www.amazon.es/QCCQ-Seguridad-Zapatillas-Transpirable-Antideslizante%EF%BC%8CNegro/dp/B0GHQN6K6D" target="_blank" rel="noopener noreferrer">
+              Voir le produit sur Amazon
+            </a>
+          </div>
+        </article>
 
-      </div>
-    </article>
+        <!-- 4. DJI -->
+        <article class="gift-card">
+          <div class="image-wrap">
+            <img
+              src="https://m.media-amazon.com/images/I/61vXYKMkDZL._AC_SL1500_.jpg"
+              alt="Radiocommande DJI RC-N3"
+              loading="eager"
+            >
+          </div>
 
+          <div class="gift-content">
+            <div class="gift-number">04 · Technologie</div>
+            <h3>Manette DJI RC-N3 pour DJI Neo</h3>
+            <p>
+              Une radiocommande pour piloter le DJI Neo et profiter
+              d'une expérience de vol plus complète.
+            </p>
+            <a class="gift-link" href="https://www.amazon.es/Control-Remoto-DJI-RC-N3-Compatibilidad/dp/B07FTJM482" target="_blank" rel="noopener noreferrer">
+              Voir le produit sur Amazon
+            </a>
+          </div>
+        </article>
 
-    <!-- META QUEST -->
+        <!-- 5. Ensemble Nike / Jordan -->
+        <article class="gift-card">
+          <div class="image-wrap">
+            <img
+              src="https://m.media-amazon.com/images/I/61dYK65cWvL._AC_UL320_.jpg"
+              alt="Sweat à capuche noir The North Face"
+              loading="eager"
+            >
+          </div>
 
-    <article class="card">
+          <div class="gift-content">
+            <div class="gift-number">05 · Vêtements</div>
+            <h3>Ensemble Nike / Jordan</h3>
+            <p>
+              Un ensemble sportif Nike ou Jordan qui me ferait
+              très plaisir.
+            </p>
+            <a class="gift-link disabled" aria-disabled="true">
+              Pas de lien disponible
+            </a>
+          </div>
+        </article>
 
-      <div class="visual">
-        <img
-          src="https://media.rueducommerce.fr/mktp/product/productImage/9/198/31a0f31a260e4617bc053cb3a8c4d480.webp"
-          alt="Casque Meta Quest 3S avec ses manettes"
-          loading="lazy">
-        <small>Immersion VR</small>
-      </div>
+        <!-- 6. Participation libre -->
+        <article class="gift-card money-card">
+          <div class="money-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 100 100"
+              width="100"
+              height="100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="12" y="27" width="70" height="43" rx="5"
+                stroke="currentColor" stroke-width="3"
+                transform="rotate(-8 12 27)"
+              />
+              <rect
+                x="20" y="35" width="70" height="43" rx="5"
+                stroke="currentColor" stroke-width="3"
+              />
+              <circle
+                cx="55" cy="56" r="13"
+                stroke="currentColor" stroke-width="3"
+              />
+              <path
+                d="M55 47V65M61 50C59 47 49 47 49 52C49 57 61 55 61 60C61 65 51 66 48 62"
+                stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
 
-      <div class="body">
-
-        <div class="tag">02 · Réalité virtuelle</div>
-
-        <h3>Meta Quest 3S · 128 Go</h3>
-
-        <div class="desc">
-          Un casque de réalité virtuelle autonome pour jouer
-          et découvrir des univers immersifs, sans PC obligatoire.
-        </div>
-
-        <div class="price">
-          <strong>309,99 €</strong>
-          <del>329,99 €</del>
-        </div>
-
-        <a class="button"
-           href="https://www.meta.com/fr/quest/quest-3s/"
-           target="_blank" rel="noopener">
-          Voir le Meta Quest 3S
-        </a>
-
-        <div class="note">
-          Budget indicatif.
-        </div>
-
-      </div>
-    </article>
-
-
-    <!-- NIKE / JORDAN -->
-
-    <article class="card">
-
-      <div class="visual">
-        <img
-          src="https://contents.mediadecathlon.com/m20913072/k%24b880669759d4f96525324279a776a794/picture.jpg?f=3000x0&format=auto"
-          alt="Ensemble de sport Nike Jordan noir pour enfant"
-          loading="lazy">
-        <small>Style et sport</small>
-      </div>
-
-      <div class="body">
-
-        <div class="tag">03 · Vêtements</div>
-
-        <h3>Ensemble Nike / Jordan</h3>
-
-        <div class="desc">
-          Un ensemble sportif (haut + pantalon), idéalement
-          en taille junior 12–13 ans, soit environ 152–158 cm
-          selon la marque.
-        </div>
-
-        <div class="price">
-          <strong>20,00 €</strong>
-          <del>40,00 €</del>
-        </div>
-
-        <a class="button"
-           href="https://www.nike.com/fr/w?q=ensemble%20jordan%20enfant"
-           target="_blank" rel="noopener">
-          Voir les ensembles Nike / Jordan
-        </a>
-
-        <div class="note">
-          Vérifier la taille exacte avant l'achat.
-        </div>
-
-      </div>
-    </article>
-
-
-    <!-- DJI -->
-
-    <article class="card">
-
-      <div class="visual">
-        <img
-          src="https://dronepoint.ca/cdn/shop/files/Screenshot_2024-09-04_at_8.43.01_PM_1200x1200_crop_center.png?v=1725497028"
-          alt="Télécommande DJI RC-N3"
-          loading="lazy">
-        <small>Pour le DJI Neo</small>
-      </div>
-
-      <div class="body">
-
-        <div class="tag">04 · Drone</div>
-
-        <h3>Télécommande DJI RC-N3</h3>
-
-        <div class="desc">
-          Une radiocommande pour piloter le DJI Neo avec
-          l'application DJI Fly sur un smartphone compatible.
-        </div>
-
-        <div class="price">
-          <strong>99,00 €</strong>
-          <del>119,00 €</del>
-        </div>
-
-        <a class="button"
-           href="https://boutique.dji-paris.com/radiocommande-dji-rc-n3-25907.html"
-           target="_blank" rel="noopener">
-          Voir la télécommande DJI
-        </a>
-
-        <div class="note">
-          Vérifier la disponibilité et la compatibilité
-          avant l'achat.
-        </div>
-
-      </div>
-    </article>
-
-
-    <!-- ECHO SHOW -->
-
-    <article class="card">
-
-      <div class="visual">
-        <img
-          src="https://mobileimages.lowes.com/productimages/dab5867c-8d9d-4b44-9821-385349093d49/63985837.jpg"
-          alt="Amazon Echo Show 5 blanc"
-          loading="lazy">
-        <small>Maison connectée</small>
-      </div>
-
-      <div class="body">
-
-        <div class="tag">05 · Assistant intelligent</div>
-
-        <h3>Amazon Echo Show 5</h3>
-
-        <div class="desc">
-          Écran connecté compact avec Alexa, pour la météo,
-          les alarmes, les appels vidéo, la musique et la
-          maison connectée.
-        </div>
-
-        <div class="price">
-          <strong>71,90 €</strong>
-          <del>91,90 €</del>
-        </div>
-
-        <a class="button"
-           href="https://www.amazon.fr/echo-show-5-3e-generation/dp/B09B2R276Z"
-           target="_blank" rel="noopener">
-          Voir l'Echo Show 5
-        </a>
-
-        <div class="note">
-          Budget indicatif. Vérifier la génération et le modèle.
-        </div>
+          <div class="gift-content">
+            <div class="gift-number">06 · Participation libre</div>
+            <h3>Participation libre / Argent</h3>
+            <p>
+              Pour ceux qui préfèrent participer librement.
+              Toute contribution sera appréciée, sans montant imposé.
+            </p>
+          </div>
+        </article>
 
       </div>
-    </article>
+    </section>
+  </main>
 
+  <footer>
+    <span>✦</span>
+    Joyeux Noël et merci du fond du cœur !
+    <span>✦</span>
+  </footer>
 
-    <!-- LIVRE -->
+  <script>
+    // Petite animation discrète au chargement des cartes.
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".gift-card");
 
-    <article class="card">
+      cards.forEach((card, index) => {
+        card.style.opacity = "0";
 
-      <div class="visual">
-        <img
-          src="https://media.s-bol.com/m5OK2lXpRGx9/j2wY3nl/550x825.jpg"
-          alt="Livre de programmation pour adolescents"
-          loading="lazy">
-        <small>Apprendre et créer</small>
-      </div>
-
-      <div class="body">
-
-        <div class="tag">06 · Lecture et informatique</div>
-
-        <h3>Livre de programmation</h3>
-
-        <div class="desc">
-          Un livre pour apprendre à programmer, découvrir
-          le code et créer des projets, adapté aux adolescents.
-        </div>
-
-        <div class="price">
-          <strong>24,90 €</strong>
-        </div>
-
-        <a class="button"
-           href="https://www.amazon.fr/s?k=livre+programmation+adolescent"
-           target="_blank" rel="noopener">
-          Voir les livres
-        </a>
-
-        <div class="note">
-          Le livre présenté en photo est un exemple de livre
-          de programmation pour adolescents.
-        </div>
-
-      </div>
-    </article>
-
-
-  </section>
-
-
-  <!-- PARTICIPATION LIBRE -->
-
-  <section class="money">
-
-    <div class="money-image">
-      💶
-    </div>
-
-    <div>
-
-      <div class="tag">07 · Cadeau libre</div>
-
-      <h3>Une participation libre</h3>
-
-      <p>
-        Pour le cadeau qui vous inspire, une petite participation
-        financière est aussi la bienvenue. Chacun fait comme
-        il le souhaite : aucune somme n'est imposée.
-        Chaque participation compte énormément. Merci beaucoup ! ❤️
-      </p>
-
-      <div class="price">
-        <strong class="free">Montant libre</strong>
-      </div>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<footer class="footer">
-
-  <strong>Joyeux Noël !</strong>
-
-  <br>
-
-  Merci à toute ma famille pour votre amour et votre générosité ✨
-
-  <br>
-
-  Maël Carrascosa Berthier
-
-</footer>
-
+        card.animate(
+          [
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          {
+            duration: 450,
+            delay: index * 90,
+            fill: "forwards",
+            easing: "ease-out"
+          }
+        );
+      });
+    });
+  </script>
 </body>
 </html>
